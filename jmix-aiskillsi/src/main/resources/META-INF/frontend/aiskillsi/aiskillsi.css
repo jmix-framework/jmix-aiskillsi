@@ -1,0 +1,25 @@
+/* jmix-aiskillsi: "Skills for AI agents" panel (dialog and view) — one-liner blocks with a copy button. */
+.aiskillsi-panel h4 {
+    margin: var(--vaadin-gap-m, 12px) 0 var(--vaadin-gap-xs, 4px);
+}
+
+.aiskillsi-command {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--vaadin-gap-s, 8px);
+    width: 100%;
+}
+
+.aiskillsi-command-text {
+    flex: 1 1 auto;
+    min-width: 0;
+    margin: 0;
+    padding: var(--vaadin-padding-s, 8px) var(--vaadin-padding-m, 12px);
+    border-radius: var(--vaadin-radius-m, 6px);
+    background: var(--vaadin-background-container, rgba(127, 127, 127, 0.12));
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.85em;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    user-select: all;
+}

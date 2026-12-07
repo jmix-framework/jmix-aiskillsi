@@ -1,0 +1,34 @@
+base {
+    archivesName = 'jmix-aiskillsi'
+}
+
+description = 'jmix-aiskillsi: "Skills for AI agents" — install instructions for the Jmix agent toolkit ' +
+        '(skills, project guidelines and MCP servers for coding agents) in Jmix applications'
+
+dependencies {
+    api 'io.jmix.core:jmix-core-starter'
+    api 'io.jmix.security:jmix-security-starter'
+    api 'io.jmix.security:jmix-security-flowui'
+    api 'io.jmix.flowui:jmix-flowui-starter'
+    implementation 'io.jmix.flowui:jmix-flowui-themes'
+
+    testImplementation('org.springframework.boot:spring-boot-starter-test') {
+        exclude group: 'org.junit.vintage', module: 'junit-vintage-engine'
+    }
+    testImplementation 'io.jmix.flowui:jmix-flowui-test-assist'
+    // the test application needs a main data store, as any Jmix web application has
+    testImplementation 'io.jmix.data:jmix-eclipselink-starter'
+
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+    testRuntimeOnly 'org.hsqldb:hsqldb'
+}
+
+configurations.implementation {
+    exclude group: 'com.vaadin', module: 'hilla'
+    exclude group: 'com.vaadin', module: 'hilla-dev'
+    exclude group: 'com.vaadin', module: 'copilot'
+}
+
+test {
+    useJUnitPlatform()
+}

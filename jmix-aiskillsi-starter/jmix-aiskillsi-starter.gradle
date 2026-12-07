@@ -1,0 +1,19 @@
+base {
+    archivesName = 'jmix-aiskillsi-starter'
+}
+
+description = 'Spring Boot starter of the jmix-aiskillsi add-on'
+
+jmix {
+    entitiesEnhancing {
+        enabled = false
+    }
+}
+
+dependencies {
+    api project(':jmix-aiskillsi')
+
+    implementation 'io.jmix.core:jmix-core'
+
+    implementation 'org.springframework.boot:spring-boot-autoconfigure'
+}
