@@ -23,3 +23,13 @@
     overflow-wrap: anywhere;
     user-select: all;
 }
+
+/* application mode: the served toolkit commit and its archives */
+.aiskillsi-served {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--vaadin-gap-s, 8px);
+    font-size: 0.9em;
+    color: var(--vaadin-text-color-secondary, inherit);
+}

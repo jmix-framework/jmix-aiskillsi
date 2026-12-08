@@ -10,12 +10,16 @@ import com.vaadin.flow.component.html.Div;
 import com.vaadin.flow.component.html.H4;
 import com.vaadin.flow.component.html.Paragraph;
 import com.vaadin.flow.component.html.Pre;
+import com.vaadin.flow.component.html.Span;
 import com.vaadin.flow.component.icon.Icon;
 import com.vaadin.flow.component.icon.VaadinIcon;
 import com.vaadin.flow.component.orderedlayout.VerticalLayout;
 import com.vaadin.flow.component.radiobutton.RadioButtonGroup;
 import io.jmix.aiskillsi.AgentSkillsInstallers;
+import io.jmix.aiskillsi.toolkit.AgentToolkit;
 import io.jmix.core.Messages;
+
+import java.util.List;
 
 /**
  * The content of "Skills for AI agents": what the Jmix agent toolkit is, a Jmix version choice and
@@ -52,6 +56,7 @@ public class AgentSkillsPanel extends Composite<VerticalLayout> implements HasSi
     private final RadioButtonGroup<String> version;
     private final Pre bash = new Pre();
     private final Pre powerShell = new Pre();
+    private final Div served = new Div();
 
     /**
      * @param installers the install commands
@@ -79,8 +84,18 @@ public class AgentSkillsPanel extends Composite<VerticalLayout> implements HasSi
                 version,
                 new H4(msg("agentSkills.bash")), command(bash),
                 new H4(msg("agentSkills.powerShell")), command(powerShell),
-                new Paragraph(msg(installers.isLocal() ? "agentSkills.note.local" : "agentSkills.note.github")));
-        if (!installers.isLocal()) {
+                new Paragraph(msg(switch (installers.getMode()) {
+                    case APP -> installers.isLocalMcpOnly() ? "agentSkills.note.app.offline" : "agentSkills.note.app";
+                    case MIRROR -> "agentSkills.note.local";
+                    case GITHUB -> "agentSkills.note.github";
+                })));
+        if (installers.getMode() == AgentSkillsInstallers.Mode.APP) {
+            served.setId("aiskillsiServedToolkit");
+            served.addClassName("aiskillsi-served");
+            content.add(served);
+            version.addValueChangeListener(e -> showServed(installers, e.getValue()));
+        }
+        if (installers.getMode() != AgentSkillsInstallers.Mode.MIRROR && !installers.isLocalMcpOnly()) {
             Anchor readme = new Anchor(installers.documentationUrl(installers.getVersions().get(0)),
                     msg("agentSkills.readme"));
             readme.setTarget("_blank");
@@ -116,6 +131,33 @@ public class AgentSkillsPanel extends Composite<VerticalLayout> implements HasSi
      */
     public String getPowerShellCommand() {
         return powerShell.getText();
+    }
+
+    /** The toolkit commit the application serves for the version, and its archives for a manual download. */
+    private void showServed(AgentSkillsInstallers installers, String value) {
+        served.removeAll();
+        installers.servedVersion(value).ifPresent(v -> {
+            String text = messages.formatMessage(AgentSkillsPanel.class, "agentSkills.served",
+                    AgentToolkit.abbreviate(v.commit()), v.skills());
+            served.add(new Span(text));
+            for (String extension : List.of("zip", "tar.gz")) {
+                installers.archiveUrl(value, extension).ifPresent(url -> {
+                    Anchor download = new Anchor(url, v.archive(extension));
+                    download.getElement().setAttribute("download", true);
+                    download.getElement().setAttribute("router-ignore", true);   // a file, not a view: no client-side navigation
+                    download.addClassName("aiskillsi-archive");
+                    served.add(download);
+                });
+            }
+        });
+    }
+
+    /**
+     * @return the text of the served-toolkit line (application mode), empty otherwise
+     */
+    public String getServedText() {
+        return served.getChildren().findFirst().filter(Span.class::isInstance)
+                .map(c -> ((Span) c).getText()).orElse("");
     }
 
     /** A command block with a copy button. */
