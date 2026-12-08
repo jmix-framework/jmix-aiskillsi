@@ -31,7 +31,10 @@ It contributes:
 - **The role `aiskillsi-user`** (*AI skills: agent toolkit page*) opening the view and its menu
   item, with an empty row-level companion of the same code so identity providers can send it in
   role claims. The dialog needs no role.
-- English and Russian messages.
+- Messages in English and in every locale of [jmix-translations](https://github.com/jmix-framework/jmix-translations):
+  Arabic, Central Kurdish, Chinese (simplified and traditional), Czech, Danish, Dutch, French, German, Greek,
+  Italian, Portuguese (Brazil), Romanian, Russian, Spanish and Turkish. Your application shows them for the locales
+  it lists in `jmix.core.available-locales`.
 
 ## Installation
 
@@ -50,7 +53,7 @@ repositories {
 
 dependencies {
     // ...
-    implementation 'io.jmix.aiskillsi:jmix-aiskillsi-starter:0.2.0'
+    implementation 'io.jmix.aiskillsi:jmix-aiskillsi-starter:0.3.0'
 }
 ```
 

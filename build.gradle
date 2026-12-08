@@ -8,7 +8,7 @@ buildscript {
 }
 
 group = 'io.jmix.aiskillsi'
-version = '0.2.0'
+version = '0.3.0'
 
 def projectUrl = 'https://github.com/jmix-framework/jmix-aiskillsi'
 
